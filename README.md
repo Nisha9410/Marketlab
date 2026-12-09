@@ -1,6 +1,6 @@
 # MarketLab — Stock Market Simulator
 
-A small high-school-level practice project made with plain HTML, CSS, and JavaScript. It has a portfolio page and a markets page with fictional stock data, prices and account balances shown in Indian rupees (₹), a hand-drawn candlestick chart, practice buy and sell trades, and an activity list. The practice account starts with ₹10,00,000.
+A small high-school-level practice project made with plain HTML, CSS, and JavaScript. It has a portfolio page and a markets page with fictional stock data, prices and account balances shown in Indian rupees (₹), a hand-drawn candlestick chart, practice buy and sell trades, and an activity list. Fictional prices move by a small random amount every 2.5 seconds while the page is open. The practice account starts with ₹10,00,000.
 
 ## Run it
 
