@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MarketLab — Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">M</span> MarketLab</a><nav><a class="active" href="index.html">Portfolio</a><a href="market.html">Markets</a></nav><div class="profile"><span class="avatar">A</span><span>Alex Morgan<small>Practice account</small></span></div></header>
+  <main class="container">
+    <section class="welcome"><div><p class="eyebrow">PAPER TRADING · NO REAL MONEY</p><h1>Your portfolio</h1><p class="muted">A safe place to learn how the stock market works.</p></div><a class="button primary" href="market.html">Explore markets <span>→</span></a></section>
+    <section class="summary-grid" id="summary-cards"></section>
+    <section class="panel chart-panel"><div class="section-heading"><div><h2>Portfolio value</h2><p class="muted">Your account value over the last 30 days</p></div><span class="pill green">● Market open</span></div><div class="portfolio-chart-wrap"><canvas id="portfolio-chart" aria-label="Portfolio value chart"></canvas></div><div class="chart-foot"><span>Nov 10</span><span>Nov 20</span><span>Nov 30</span><span>Dec 9</span></div></section>
+    <section class="panel"><div class="section-heading"><div><h2>Your holdings</h2><p class="muted">Shares currently in your portfolio</p></div><a class="text-link" href="market.html">Trade stocks →</a></div><div class="table-wrap"><table><thead><tr><th>Company</th><th>Symbol</th><th>Shares</th><th>Price</th><th>Market value</th><th>Today</th><th></th></tr></thead><tbody id="holdings-body"></tbody></table><div id="empty-holdings" class="empty-state" hidden>No holdings yet. Visit Markets to make your first practice trade.</div></div></section>
+    <section class="panel"><div class="section-heading"><div><h2>Recent activity</h2><p class="muted">Your latest practice trades</p></div><button class="button small-button" id="reset-account">Reset account</button></div><div id="activity-list" class="activity-list"></div></section>
+    <p class="disclaimer">Educational simulator only. Prices are fictional and do not represent real investments.</p>
+  </main>
+  <footer>MarketLab <span>Learn by practicing. Invest with knowledge.</span></footer>
+</body>
+</html>
