@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MarketLab — Learn</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="learn.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">M</span> MarketLab</a><nav><a href="index.html">Portfolio</a><a href="market.html">Markets</a><a class="active" href="learn.html">Learn</a></nav><div class="profile"><span class="avatar">A</span><span>Alex Morgan<small>Practice account</small></span></div></header>
+  <main class="container">
+    <section class="welcome"><div><p class="eyebrow">MONEY BASICS</p><h1>Financial literacy</h1><p class="muted">Build good money habits and understand investing basics.</p></div><a class="button primary" href="market.html">Practice in markets →</a></section>
+    <section class="learn-grid">
+      <article class="panel lesson-card"><span class="lesson-number">01</span><h2>Save before you invest</h2><p>Set money aside for near-term needs and surprises. A budget helps you see what comes in, goes out, and can be saved.</p><details><summary>Try this activity</summary><p>Track your spending for a week. Sort it into needs, wants, and savings.</p></details></article>
+      <article class="panel lesson-card"><span class="lesson-number">02</span><h2>Risk and return</h2><p>Investments can rise or fall. A higher possible return often comes with a higher chance of loss. Past results do not guarantee future results.</p><details><summary>Key idea</summary><p>Only invest money you can leave invested, and learn what could cause its value to drop.</p></details></article>
+      <article class="panel lesson-card"><span class="lesson-number">03</span><h2>Diversification</h2><p>Spreading investments across companies and industries can reduce the effect of one company's poor results on your whole portfolio.</p><details><summary>In this simulator</summary><p>Compare companies from different sectors before making a practice trade.</p></details></article>
+      <article class="panel lesson-card"><span class="lesson-number">04</span><h2>Plan for goals</h2><p>Frequent buying and selling can be risky. People often set a goal, a time frame, and a plan before investing.</p><details><summary>Ask yourself</summary><p>What is my goal, when might I need this money, and how much risk can I handle?</p></details></article>
+      <article class="panel lesson-card"><span class="lesson-number">05</span><h2>Understand a share</h2><p>A share represents a small ownership stake in a company. Its price changes as buyers and sellers react to news and expectations.</p><details><summary>Before you buy</summary><p>Learn what the company does, how it earns money, and what risks it faces.</p></details></article>
+      <article class="panel lesson-card"><span class="lesson-number">06</span><h2>Read a candlestick</h2><p>A candle shows opening, closing, highest, and lowest prices for a time period. Green means the close was higher than the open; red means it was lower.</p><details><summary>Try it on Markets</summary><p>Select a stock and watch its current candle follow the simulated price.</p></details></article>
+    </section>
+    <section class="panel budget-tool"><div><p class="eyebrow">INTERACTIVE TOOL</p><h2>Make a monthly budget</h2><p class="muted">Enter a sample monthly income and see how much remains after your plan.</p></div><div class="budget-fields"><label>Monthly income (₹)<input id="budget-income" type="number" min="0" value="20000"></label><label>Needs (₹)<input id="budget-needs" type="number" min="0" value="10000"></label><label>Wants (₹)<input id="budget-wants" type="number" min="0" value="5000"></label><label>Savings (₹)<input id="budget-savings" type="number" min="0" value="3000"></label></div><div class="budget-result" id="budget-result" aria-live="polite"></div><div class="budget-bar" aria-label="Budget breakdown"><span id="needs-bar"></span><span id="wants-bar"></span><span id="savings-bar"></span><span id="left-bar"></span></div><div class="budget-legend"><span>Needs</span><span>Wants</span><span>Savings</span><span>Left over</span></div></section>
+    <section class="panel quiz-panel"><div class="section-heading"><div><p class="eyebrow">QUICK CHECK</p><h2>Test what you learned</h2><p class="muted">Question <span id="quiz-count">1</span> of 3</p></div><span class="quiz-score" id="quiz-score">0 correct</span></div><h3 id="quiz-question"></h3><div id="quiz-options" class="quiz-options"></div><p id="quiz-feedback" aria-live="polite"></p><button class="button primary" id="quiz-next" hidden>Next question →</button></section>
+    <section class="panel lesson-note"><h2>Keep learning</h2><p>These lessons are a starting point for a school project, not personal investment advice. Real investing involves risk. Learn from trusted, qualified sources and talk with a parent, guardian, or teacher before making financial decisions.</p></section>
+  </main>
+  <footer>MarketLab <span>Learn by practicing. Invest with knowledge.</span></footer>
+</body>
+</html>
