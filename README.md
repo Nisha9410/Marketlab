@@ -1,14 +1,20 @@
-# MarketLab — Stock Market Simulator
+# MarketLab — Share Market & Money Learning Simulator
 
-A small high-school-level practice project made with plain HTML, CSS, and JavaScript. It includes a portfolio, an expanded market list with simulated candlestick prices, a monthly budget and savings goal planner, live market headlines, and beginner financial literacy lessons. Money is displayed in Indian rupees (₹); the practice account starts with ₹10,00,000. All simulated share prices are fictional.
+A high-school-level project built with plain HTML, CSS and JavaScript. It displays all amounts in Indian rupees (₹) and includes:
+
+- A practice portfolio and buy/sell simulator with fictional prices.
+- Interactive simulated candlestick charts with 1D, 1W, 1M and 1Y views, zoom and OHLC readout.
+- Indian companies such as Reliance Industries, TCS, HDFC Bank, Infosys, ICICI Bank, SBI, ITC, Bharti Airtel, L&T and Tata Motors, alongside international examples.
+- A daily money journal for income and expenses with filters, totals, edit/delete and CSV export.
+- A financial planner, interactive financial literacy lessons and a market news page.
+- A choice of Jack or Sophia as an offline, scripted money learning chatbot. It is not connected to an AI model.
 
 ## Run it
 
-Open `index.html` in a browser. No build step or package installation is needed. Account data is saved in the browser's `localStorage`, so practice trades remain after a refresh on the same browser. Use **Reset account** to start over. The News page loads recent Google News RSS headlines through public RSS proxies, with filters for markets, companies, and economy. If feeds are unavailable, it links to the live Google News search.
+Open `index.html` in a browser. No build step or package installation is needed. The practice account and journal entries are saved in that browser's `localStorage` on that device. The journal can export a CSV backup. Use **Reset account** to reset practice trades. The News page loads recent headlines through public RSS proxies; if feeds are unavailable, it links to a live Google News search.
 
 ## SQL database
 
-`schema.sql` defines a SQLite database with users, stocks, holdings, and trades tables, plus create/read/update/delete examples. The browser-only demo uses `localStorage` because a web page cannot safely connect directly to a SQL database without a server. To make the SQL database live, a small backend would need to run SQL queries and provide an API to the frontend.
+`schema.sql` defines SQLite tables for users, stocks, holdings, trades and money journal entries, with CRUD examples. The front-end-only demo uses `localStorage`; browser JavaScript cannot safely connect directly to a SQL database. A backend API would be needed to run those SQL queries and synchronize data across devices.
 
-All prices are fictional; this is an educational simulator and does not make real trades. Stock prices are sample rupee values for this project, not live exchange prices.
-# Marketlab
+All market prices and candlesticks are simulated examples, not live exchange data. The simulator does not place real trades and is for learning only.

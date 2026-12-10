@@ -38,6 +38,19 @@ CREATE TABLE IF NOT EXISTS trades (
   FOREIGN KEY (symbol) REFERENCES stocks(symbol)
 );
 
+-- Personal income and expense journal (all money amounts are in INR).
+CREATE TABLE IF NOT EXISTS money_entries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  entry_date TEXT NOT NULL,
+  entry_type TEXT NOT NULL CHECK (entry_type IN ('income', 'expense')),
+  category TEXT NOT NULL,
+  amount_paise INTEGER NOT NULL CHECK (amount_paise > 0),
+  note TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 -- CRUD examples for stocks and a user's holdings.
 INSERT INTO stocks (symbol, company_name, sector, current_price, daily_change)
 VALUES ('AAPL', 'Apple Inc.', 'Technology', 15810, 178.26);
@@ -50,3 +63,12 @@ INSERT INTO holdings (user_id, symbol, shares) VALUES (1, 'AAPL', 2);
 SELECT symbol, shares FROM holdings WHERE user_id = 1;
 UPDATE holdings SET shares = 3 WHERE user_id = 1 AND symbol = 'AAPL';
 DELETE FROM holdings WHERE user_id = 1 AND symbol = 'AAPL';
+
+-- Journal CRUD examples. Amounts use paise to avoid floating point rounding.
+INSERT INTO money_entries (user_id, entry_date, entry_type, category, amount_paise, note)
+VALUES (1, '2026-12-10', 'expense', 'Food', 12500, 'Lunch');
+SELECT entry_date, entry_type, category, amount_paise, note
+FROM money_entries WHERE user_id = 1 ORDER BY entry_date DESC;
+UPDATE money_entries SET amount_paise = 14000, note = 'Lunch and snack'
+WHERE id = 1 AND user_id = 1;
+DELETE FROM money_entries WHERE id = 1 AND user_id = 1;
