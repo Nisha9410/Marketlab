@@ -7,8 +7,8 @@ A high-school-level project built with plain HTML, CSS and JavaScript. It displa
 - Indian companies such as Reliance Industries, TCS, HDFC Bank, Infosys, ICICI Bank, SBI, ITC, Bharti Airtel, L&T and Tata Motors, alongside international examples.
 - A daily money journal for income and expenses with filters, totals, edit/delete and CSV export.
 - An editable profile name and birthday saved locally in the browser.
-- A financial planner, interactive financial literacy lessons and a market news page.
-- A choice of Jack or Sophia as an offline, scripted money learning chatbot. It is not connected to an AI model.
+- A financial planner, interactive financial literacy lessons, and a market news page.
+- A dedicated Scam & Safety Centre with interactive scam scenarios, safety checklist, and trusted learning resources.
 
 ## Run it
 
