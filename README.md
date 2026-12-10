@@ -6,12 +6,13 @@ A high-school-level project built with plain HTML, CSS and JavaScript. It displa
 - Interactive simulated candlestick charts with 1D, 1W, 1M and 1Y views, zoom and OHLC readout.
 - Indian companies such as Reliance Industries, TCS, HDFC Bank, Infosys, ICICI Bank, SBI, ITC, Bharti Airtel, L&T and Tata Motors, alongside international examples.
 - A daily money journal for income and expenses with filters, totals, edit/delete and CSV export.
+- An editable profile name and birthday saved locally in the browser.
 - A financial planner, interactive financial literacy lessons and a market news page.
 - A choice of Jack or Sophia as an offline, scripted money learning chatbot. It is not connected to an AI model.
 
 ## Run it
 
-Open `index.html` in a browser. No build step or package installation is needed. The practice account and journal entries are saved in that browser's `localStorage` on that device. The journal can export a CSV backup. Use **Reset account** to reset practice trades. The News page loads recent headlines through public RSS proxies; if feeds are unavailable, it links to a live Google News search.
+Open `index.html` in a browser. No build step or package installation is needed. The practice account, profile and journal entries are saved in that browser's `localStorage` on that device. The journal can export a CSV backup. Use **Edit profile** in the header to set a name and birthday; use **Reset account** to reset practice trades. The News page loads recent headlines through public RSS proxies; if feeds are unavailable, it links to a live Google News search.
 
 ## SQL database
 
