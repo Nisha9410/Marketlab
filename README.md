@@ -5,7 +5,7 @@ A high-school-level project built with plain HTML, CSS and JavaScript. It displa
 - A practice portfolio and buy/sell simulator with fictional prices.
 - Interactive simulated candlestick charts with 1D, 1W, 1M and 1Y views, zoom and OHLC readout.
 - Indian companies such as Reliance Industries, TCS, HDFC Bank, Infosys, ICICI Bank, SBI, ITC, Bharti Airtel, L&T and Tata Motors, alongside international examples.
-- A daily money journal for income and expenses with filters, totals, edit/delete and CSV export.
+- A daily money journal for income and expenses with filters, totals, edit/delete, CSV export, and selectable pie/bar spending breakdown charts.
 - A monthly savings summary that totals journal income and expenses, and marks month end automatically.
 - An editable profile name and birthday saved locally in the browser.
 - A financial planner, interactive financial literacy lessons.
