@@ -4,7 +4,7 @@ A small high-school-level practice project made with plain HTML, CSS, and JavaSc
 
 ## Run it
 
-Open `index.html` in a browser. No build step or package installation is needed. Account data is saved in the browser's `localStorage`, so practice trades remain after a refresh on the same browser. Use **Reset account** to start over. The News page loads recent Google News RSS headlines through a public RSS proxy; if the feed is unavailable, it links to Google News directly.
+Open `index.html` in a browser. No build step or package installation is needed. Account data is saved in the browser's `localStorage`, so practice trades remain after a refresh on the same browser. Use **Reset account** to start over. The News page loads recent Google News RSS headlines through public RSS proxies, with filters for markets, companies, and economy. If feeds are unavailable, it links to the live Google News search.
 
 ## SQL database
 
