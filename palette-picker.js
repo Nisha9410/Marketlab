@@ -1,5 +1,14 @@
 (() => {
   const KEY = "marketlab-accent-color-v1";
+  const CUSTOM_KEY = "marketlab-custom-colors-v1";
+  const DEFAULT_COLOR = "#ff7043";
+  const colorVars = {
+    "--ml-page": ["--ml-page", "--ml-dark-page"],
+    "--ml-surface": ["--ml-surface", "--ml-surface-alt", "--ml-dark-surface", "--ml-dark-alt"],
+    "--ml-header": ["--ml-header"],
+    "--ml-text": ["--ml-text"],
+    "--ml-border": ["--ml-border", "--ml-dark-border"]
+  };
   const colors = [
     ["Black", "#000000"], ["Charcoal", "#333333"], ["Gray", "#666666"], ["Silver", "#999999"], ["Light gray", "#cccccc"], ["White", "#ffffff"], ["Brown", "#795548"], ["Sienna", "#a0522d"],
     ["Deep maroon", "#4e0000"], ["Burgundy", "#800000"], ["Crimson", "#c62828"], ["Red", "#f44336"], ["Coral", "#ff7043"], ["Orange", "#ff9800"], ["Amber", "#ffc107"], ["Yellow", "#ffeb3b"],
@@ -41,6 +50,9 @@
     root.setProperty("--ml-border", hex(blend(rgb, [211, 224, 232], 0.68)));
     root.setProperty("--ml-header", hex(header));
     root.setProperty("--ml-header-soft", hex(blend(header, rgb, 0.25)));
+    const headerInk = parse(readable(header, header));
+    root.setProperty("--ml-header-text", hex(headerInk));
+    root.setProperty("--ml-header-muted", hex(blend(headerInk, header, 0.30)));
     root.setProperty("--ml-dark-page", hex(blend(night, rgb, 0.14)));
     root.setProperty("--ml-dark-surface", hex(blend([27, 43, 53], rgb, 0.18)));
     root.setProperty("--ml-dark-alt", hex(blend([32, 47, 57], rgb, 0.22)));
@@ -48,8 +60,23 @@
   }
 
   const saved = localStorage.getItem(KEY);
-  const selected = colors.some((item) => item[1] === saved) ? saved : "#087f8c";
+  const selected = colors.some((item) => item[1] === saved) ? saved : DEFAULT_COLOR;
+  localStorage.setItem(KEY, selected);
   apply(selected);
+  let custom = {};
+  try { custom = JSON.parse(localStorage.getItem(CUSTOM_KEY) || "{}"); } catch { custom = {}; }
+  Object.entries(custom).forEach(([variable, value]) => {
+    if (colorVars[variable] && /^#[\da-f]{6}$/i.test(value)) {
+      colorVars[variable].forEach((name) => document.documentElement.style.setProperty(name, value));
+      if (variable === "--ml-header") {
+        const rgb = parse(value);
+        const ink = parse(readable(rgb, rgb));
+        document.documentElement.style.setProperty("--ml-header-text", hex(ink));
+        document.documentElement.style.setProperty("--ml-header-muted", hex(blend(ink, rgb, 0.30)));
+        document.documentElement.style.setProperty("--ml-header-soft", hex(blend(rgb, parse(selected), 0.25)));
+      }
+    }
+  });
   const actions = document.querySelector(".site-actions");
   if (!actions) return;
   const trigger = document.createElement("button");
@@ -80,7 +107,12 @@
     if (value === selected) swatch.classList.add("selected");
     swatch.addEventListener("click", () => {
       localStorage.setItem(KEY, value);
+      localStorage.removeItem(CUSTOM_KEY);
+      custom = {};
       apply(value);
+      colorInputs.forEach(({ variable, input }) => {
+        input.value = getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
+      });
       grid.querySelectorAll(".palette-swatch").forEach((button) => {
         const active = button.title.endsWith(`(${value})`);
         button.classList.toggle("selected", active);
@@ -90,7 +122,40 @@
     });
     grid.append(swatch);
   });
-  popover.append(heading, grid);
+  const customizer = document.createElement("div");
+  customizer.className = "palette-customizer";
+  const customizerTitle = document.createElement("strong");
+  customizerTitle.textContent = "Customize individual colors";
+  customizer.append(customizerTitle);
+  const colorInputs = [];
+  [
+    ["Page background", "--ml-page"], ["Cards and panels", "--ml-surface"],
+    ["Header and footer", "--ml-header"], ["Text", "--ml-text"], ["Borders", "--ml-border"]
+  ].forEach(([label, variable]) => {
+    const row = document.createElement("label");
+    row.className = "palette-color-row";
+    row.append(document.createTextNode(label));
+    const input = document.createElement("input");
+    input.type = "color";
+    input.value = getComputedStyle(document.documentElement).getPropertyValue(variable).trim() || "#ffffff";
+    input.setAttribute("aria-label", label);
+    input.addEventListener("input", () => {
+      colorVars[variable].forEach((name) => document.documentElement.style.setProperty(name, input.value));
+      custom[variable] = input.value;
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(custom));
+      if (variable === "--ml-header") {
+        const rgb = parse(input.value);
+        const ink = parse(readable(rgb, rgb));
+        document.documentElement.style.setProperty("--ml-header-text", hex(ink));
+        document.documentElement.style.setProperty("--ml-header-muted", hex(blend(ink, rgb, 0.30)));
+        document.documentElement.style.setProperty("--ml-header-soft", hex(blend(rgb, parse(selected), 0.25)));
+      }
+    });
+    row.append(input);
+    customizer.append(row);
+    colorInputs.push({ variable, input });
+  });
+  popover.append(heading, grid, customizer);
   document.body.append(popover);
   function close() {
     popover.hidden = true;
