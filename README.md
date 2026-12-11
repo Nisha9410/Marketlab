@@ -9,7 +9,7 @@ A high-school-level project built with plain HTML, CSS and JavaScript. It displa
 - A monthly savings summary that totals journal income and expenses, and marks month end automatically.
 - A recurring bills and subscriptions tracker with weekly/monthly/yearly due dates and one-tap journal logging when paid.
 - An editable profile name and birthday, persistent night mode, a share button, and a 40-color Paint-style palette that recolors the full interface and stays selected across pages.
-- A financial planner, interactive financial literacy lessons.
+- A financial planner with monthly budgeting, a savings goal, emergency-fund target, and debt payoff estimate, plus interactive financial literacy lessons.
 - A dedicated Scam & Safety Centre with interactive scam scenarios, safety checklist, and trusted learning resources.
 - A two-minute demo guide and JSON backup/restore page for all saved MarketLab browser data.
 
