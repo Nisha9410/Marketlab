@@ -64,4 +64,13 @@
 
   actions.append(themeButton, shareButton);
   header.insertBefore(actions, header.querySelector(".profile"));
+
+  const footer = document.querySelector("footer");
+  if (footer && !footer.querySelector(".site-help-link")) {
+    const helpLink = document.createElement("a");
+    helpLink.className = "site-help-link";
+    helpLink.href = "help.html";
+    helpLink.textContent = "Demo guide · Backup & restore";
+    footer.append(helpLink);
+  }
 })();

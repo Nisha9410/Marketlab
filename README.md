@@ -11,10 +11,11 @@ A high-school-level project built with plain HTML, CSS and JavaScript. It displa
 - An editable profile name and birthday, persistent night mode, a share button, and a 40-color Paint-style palette that recolors the full interface and stays selected across pages.
 - A financial planner, interactive financial literacy lessons.
 - A dedicated Scam & Safety Centre with interactive scam scenarios, safety checklist, and trusted learning resources.
+- A two-minute demo guide and JSON backup/restore page for all saved MarketLab browser data.
 
 ## Run it
 
-Open `index.html` in a browser. No build step or package installation is needed. The practice account, profile, bills and journal entries are saved in that browser's `localStorage` on that device. The journal can export a CSV backup and shows monthly income, expenses, net savings, and savings rate. Marking a bill paid adds an expense entry and advances its next due date. The bill list does not send background reminders. The monthly summary updates while open or when reopened; it cannot run background tasks while the browser is closed. Use **Edit profile** in the header to set a name and birthday, the moon/sun button for night mode, the palette button to choose a full-app color theme from 40 colors, and the share arrow to share or copy the app link. Use **Reset account** to reset practice trades.
+Open `index.html` in a browser. No build step or package installation is needed. The practice account, profile, bills and journal entries are saved in that browser's `localStorage` on that device. Use **Demo guide & data backup** in the footer (or the dashboard shortcut) to follow the tour, download a JSON backup, or restore a backup. The journal can also export a CSV backup and shows monthly income, expenses, net savings, and savings rate. Marking a bill paid adds an expense entry and advances its next due date. The bill list does not send background reminders. The monthly summary updates while open or when reopened; it cannot run background tasks while the browser is closed. Use **Edit profile** in the header to set a name and birthday, the moon/sun button for night mode, the palette button to choose a full-app color theme from 40 colors, and the share arrow to share or copy the app link. Use **Reset account** to reset practice trades.
 
 ## SQL database
 
