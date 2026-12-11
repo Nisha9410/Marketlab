@@ -8,7 +8,7 @@ A high-school-level project built with plain HTML, CSS and JavaScript. It displa
 - A daily money journal for income and expenses with filters, totals, edit/delete, CSV export, and selectable pie/bar spending breakdown charts.
 - A monthly savings summary that totals journal income and expenses, and marks month end automatically.
 - A recurring bills and subscriptions tracker with weekly/monthly/yearly due dates and one-tap journal logging when paid.
-- An editable profile name and birthday, persistent night mode, and a share button that shares or copies the app link.
+- An editable profile name and birthday, persistent night mode, and a share button that shares or copies the app link. The visual theme uses navy, cool white, and turquoise.
 - A financial planner, interactive financial literacy lessons.
 - A dedicated Scam & Safety Centre with interactive scam scenarios, safety checklist, and trusted learning resources.
 
