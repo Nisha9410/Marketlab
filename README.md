@@ -8,13 +8,13 @@ A high-school-level project built with plain HTML, CSS and JavaScript. It displa
 - A daily money journal for income and expenses with filters, totals, edit/delete, CSV export, and selectable pie/bar spending breakdown charts.
 - A monthly savings summary that totals journal income and expenses, and marks month end automatically.
 - A recurring bills and subscriptions tracker with weekly/monthly/yearly due dates and one-tap journal logging when paid.
-- An editable profile name and birthday, persistent night mode, and a share button that shares or copies the app link. The visual theme uses navy, cool white, and turquoise.
+- An editable profile name and birthday, persistent night mode, a share button, and a 40-color Paint-style accent palette that stays selected across pages. The visual theme starts with navy, cool white, and turquoise.
 - A financial planner, interactive financial literacy lessons.
 - A dedicated Scam & Safety Centre with interactive scam scenarios, safety checklist, and trusted learning resources.
 
 ## Run it
 
-Open `index.html` in a browser. No build step or package installation is needed. The practice account, profile, bills and journal entries are saved in that browser's `localStorage` on that device. The journal can export a CSV backup and shows monthly income, expenses, net savings, and savings rate. Marking a bill paid adds an expense entry and advances its next due date. The bill list does not send background reminders. The monthly summary updates while open or when reopened; it cannot run background tasks while the browser is closed. Use **Edit profile** in the header to set a name and birthday, the moon/sun button for night mode, and the share arrow to share or copy the app link. Use **Reset account** to reset practice trades.
+Open `index.html` in a browser. No build step or package installation is needed. The practice account, profile, bills and journal entries are saved in that browser's `localStorage` on that device. The journal can export a CSV backup and shows monthly income, expenses, net savings, and savings rate. Marking a bill paid adds an expense entry and advances its next due date. The bill list does not send background reminders. The monthly summary updates while open or when reopened; it cannot run background tasks while the browser is closed. Use **Edit profile** in the header to set a name and birthday, the moon/sun button for night mode, the palette button to choose one of 40 accent colors, and the share arrow to share or copy the app link. Use **Reset account** to reset practice trades.
 
 ## SQL database
 
