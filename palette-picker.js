@@ -27,11 +27,24 @@
   function apply(color) {
     const rgb = parse(color);
     const root = document.documentElement.style;
+    const navy = [22, 54, 78];
+    const night = [16, 26, 33];
+    const header = parse(adjust(rgb, [255, 255, 255], navy));
     root.setProperty("--ml-accent", color);
     root.setProperty("--ml-accent-ink", readable(rgb, rgb));
     root.setProperty("--ml-accent-text", adjust(rgb, [242, 247, 250], [0, 0, 0]));
-    root.setProperty("--ml-accent-on-dark", adjust(rgb, [22, 54, 78], [255, 255, 255]));
-    root.setProperty("--ml-accent-soft", hex(blend(rgb, [255, 255, 255], 0.86)));
+    root.setProperty("--ml-accent-on-dark", adjust(rgb, header, [255, 255, 255]));
+    root.setProperty("--ml-accent-soft", hex(blend(rgb, [255, 255, 255], 0.84)));
+    root.setProperty("--ml-page", hex(blend(rgb, [255, 255, 255], 0.90)));
+    root.setProperty("--ml-surface", hex(blend(rgb, [255, 255, 255], 0.94)));
+    root.setProperty("--ml-surface-alt", hex(blend(rgb, [255, 255, 255], 0.86)));
+    root.setProperty("--ml-border", hex(blend(rgb, [211, 224, 232], 0.68)));
+    root.setProperty("--ml-header", hex(header));
+    root.setProperty("--ml-header-soft", hex(blend(header, rgb, 0.25)));
+    root.setProperty("--ml-dark-page", hex(blend(night, rgb, 0.14)));
+    root.setProperty("--ml-dark-surface", hex(blend([27, 43, 53], rgb, 0.18)));
+    root.setProperty("--ml-dark-alt", hex(blend([32, 47, 57], rgb, 0.22)));
+    root.setProperty("--ml-dark-border", hex(blend([58, 83, 96], rgb, 0.42)));
   }
 
   const saved = localStorage.getItem(KEY);
@@ -53,7 +66,7 @@
   popover.setAttribute("aria-label", "40 color palette");
   const heading = document.createElement("div");
   heading.className = "palette-heading";
-  heading.innerHTML = '<strong>Choose an accent</strong><span>40-color palette</span>';
+  heading.innerHTML = '<strong>Choose your theme</strong><span>40 colors · whole app</span>';
   const grid = document.createElement("div");
   grid.className = "palette-grid";
   colors.forEach(([name, value]) => {

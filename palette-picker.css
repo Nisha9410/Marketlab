@@ -1,4 +1,13 @@
 :root{--ml-accent:#087f8c;--ml-accent-ink:#fff;--ml-accent-text:#087f8c;--ml-accent-on-dark:#8ee4db;--ml-accent-soft:#e0f4f2}
+body{background:var(--ml-page);color:#193247}
+.topbar,footer{background:var(--ml-header);border-color:var(--ml-header)}
+.welcome{background:var(--ml-header-soft)}
+.panel,.summary-card,.market-main,.trade-panel,.budget-tool,.quiz-panel,.az-section,.az-card,.topic-detail,.lesson-note,.scenario-card,.scenario-option,.safety-intro,.ledger-summary article,.monthly-saving-cards article,.bill-card,.bill-form,.activity-item,.news-item,.news-aside,.chart-readout,.chart-toolbar .time-tabs,.spending-chart-toggle,.checklist-items label{background:var(--ml-surface);border-color:var(--ml-border)}
+.az-card:nth-child(3n+2),.monthly-saving-cards article:nth-child(even),.bill-form,.lesson-note,.scenario-option{background:var(--ml-surface-alt)}
+.button:not(.primary),.quiz-options button,.learned-button,.topic-nav-button,.ledger-form-panel input,.ledger-form-panel select,.ledger-list-panel select,.monthly-summary-controls select,.bill-form input,.bill-form select{background:var(--ml-surface);border-color:var(--ml-border)}
+.chart-readout,.chart-toolbar .time-tabs,.spending-chart-toggle{background:var(--ml-surface-alt)}
+.market-list-panel,.chart-panel,.lesson-card,.monthly-saving-panel,.spending-breakdown-panel,.bills-panel,.budget-tool,.quiz-panel,.news-aside{border-top-color:var(--ml-accent)}
+.site-action{border-color:var(--ml-header-soft)}
 .brand-mark{background:var(--ml-accent);color:var(--ml-accent-ink)}
 .topbar nav a.active,body.theme-dark nav a.active{color:var(--ml-accent-on-dark);border-color:var(--ml-accent)}
 .button.primary,body.theme-dark .button.primary{background:var(--ml-accent);border-color:var(--ml-accent);color:var(--ml-accent-ink)}
@@ -11,7 +20,7 @@
 .market-list-panel .stock-row.selected-row{background:var(--ml-accent-soft)}
 .scenario-option:hover:not(:disabled){border-color:var(--ml-accent);background:var(--ml-accent-soft)}
 .site-action.palette-trigger{font-size:18px;line-height:1}
-.palette-popover{position:fixed;z-index:1000;top:76px;right:16px;width:min(320px,calc(100vw - 32px));padding:14px;border:1px solid #d4e2e9;border-radius:14px;background:#fff;color:#193247;box-shadow:0 16px 42px #102a3c30}
+.palette-popover{position:fixed;z-index:1000;top:76px;right:16px;width:min(320px,calc(100vw - 32px));padding:14px;border:1px solid var(--ml-border);border-radius:14px;background:var(--ml-surface);color:#193247;box-shadow:0 16px 42px #102a3c30}
 .palette-popover[hidden]{display:none}
 .palette-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px;font-size:14px}
 .palette-heading span{color:#647b88;font-size:12px}
@@ -21,7 +30,12 @@
 .palette-swatch:focus-visible{outline:3px solid #193247;outline-offset:2px}
 .palette-swatch.selected{outline:2px solid #193247;outline-offset:2px}
 .palette-swatch.selected:after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;text-shadow:0 1px 3px #000}
-body.theme-dark .palette-popover{background:#1b2b35;border-color:#3a5360;color:#e5eef2}
+body.theme-dark{background:var(--ml-dark-page);color:#e5eef2}
+body.theme-dark .topbar,body.theme-dark footer{background:var(--ml-header);border-color:var(--ml-dark-border)}
+body.theme-dark .welcome{background:var(--ml-header-soft)}
+body.theme-dark .panel,body.theme-dark .summary-card,body.theme-dark .market-main,body.theme-dark .trade-panel,body.theme-dark .budget-tool,body.theme-dark .quiz-panel,body.theme-dark .az-section,body.theme-dark .az-card,body.theme-dark .topic-detail,body.theme-dark .lesson-note,body.theme-dark .scenario-card,body.theme-dark .scenario-option,body.theme-dark .safety-intro,body.theme-dark .ledger-summary article,body.theme-dark .monthly-saving-cards article,body.theme-dark .bill-card,body.theme-dark .bill-form,body.theme-dark .activity-item,body.theme-dark .news-item,body.theme-dark .news-aside,body.theme-dark .chart-readout,body.theme-dark .chart-toolbar .time-tabs,body.theme-dark .spending-chart-toggle,body.theme-dark .checklist-items label{background:var(--ml-dark-surface);border-color:var(--ml-dark-border);color:#e5eef2}
+body.theme-dark .az-card:nth-child(3n+2),body.theme-dark .monthly-saving-cards article:nth-child(even),body.theme-dark .bill-form,body.theme-dark .lesson-note,body.theme-dark .scenario-option,body.theme-dark .button:not(.primary),body.theme-dark .quiz-options button,body.theme-dark .learned-button,body.theme-dark .topic-nav-button,body.theme-dark input,body.theme-dark select,body.theme-dark textarea{background:var(--ml-dark-alt);border-color:var(--ml-dark-border);color:#e5eef2}
+body.theme-dark .palette-popover{background:var(--ml-dark-surface);border-color:var(--ml-dark-border);color:#e5eef2}
 body.theme-dark .palette-heading span{color:#aec0ca}
 body.theme-dark .palette-swatch.selected{outline-color:#edf5f8}
 @media(max-width:600px){.palette-popover{top:68px;right:10px}.palette-grid{gap:7px}}
