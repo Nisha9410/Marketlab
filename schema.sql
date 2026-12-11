@@ -51,6 +51,19 @@ CREATE TABLE IF NOT EXISTS money_entries (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS recurring_bills (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  bill_name TEXT NOT NULL,
+  category TEXT NOT NULL,
+  amount_paise INTEGER NOT NULL CHECK (amount_paise > 0),
+  frequency TEXT NOT NULL CHECK (frequency IN ('weekly', 'monthly', 'yearly')),
+  next_due_date TEXT NOT NULL,
+  active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1)),
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 -- CRUD examples for stocks and a user's holdings.
 INSERT INTO stocks (symbol, company_name, sector, current_price, daily_change)
 VALUES ('AAPL', 'Apple Inc.', 'Technology', 15810, 178.26);
@@ -72,3 +85,12 @@ FROM money_entries WHERE user_id = 1 ORDER BY entry_date DESC;
 UPDATE money_entries SET amount_paise = 14000, note = 'Lunch and snack'
 WHERE id = 1 AND user_id = 1;
 DELETE FROM money_entries WHERE id = 1 AND user_id = 1;
+
+-- Recurring bill CRUD examples. Amounts use paise to avoid floating point rounding.
+INSERT INTO recurring_bills (user_id, bill_name, category, amount_paise, frequency, next_due_date)
+VALUES (1, 'Phone plan', 'Phone / Internet', 49900, 'monthly', '2026-12-25');
+SELECT bill_name, amount_paise, frequency, next_due_date
+FROM recurring_bills WHERE user_id = 1 AND active = 1 ORDER BY next_due_date;
+UPDATE recurring_bills SET amount_paise = 59900, next_due_date = '2027-01-25'
+WHERE id = 1 AND user_id = 1;
+DELETE FROM recurring_bills WHERE id = 1 AND user_id = 1;

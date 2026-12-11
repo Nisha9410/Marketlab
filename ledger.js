@@ -1,6 +1,9 @@
 const LEDGER_KEY = "marketlab-money-journal-v1";
+const BILLS_KEY = "marketlab-recurring-bills-v1";
 let entries = loadEntries();
+let bills = loadBills();
 let editingId = null;
+let editingBillId = null;
 let spendingChartType = localStorage.getItem("marketlab-spending-chart") === "bar" ? "bar" : "pie";
 const spendingPalette = ["#39866c", "#d6b84d", "#6e9fbd", "#d17a62", "#8d7bb5", "#70a99f", "#c79a5b", "#74905c", "#bc7189", "#75818b"];
 
@@ -12,6 +15,15 @@ function loadEntries() {
 }
 
 function saveEntries() { localStorage.setItem(LEDGER_KEY, JSON.stringify(entries)); }
+
+function loadBills() {
+  try {
+    const data = JSON.parse(localStorage.getItem(BILLS_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch { return []; }
+}
+
+function saveBills() { localStorage.setItem(BILLS_KEY, JSON.stringify(bills)); }
 
 function localDate() {
   const now = new Date();
@@ -26,6 +38,114 @@ function monthKey(date = localDate()) { return date.slice(0, 7); }
 
 function monthLabel(key) {
   return new Date(`${key}-01T00:00:00`).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+}
+
+function displayDate(value) {
+  return new Date(`${value}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function shiftDueDate(value, frequency, anchorDay = Number(value.slice(-2))) {
+  const [year, month, day] = value.split("-").map(Number);
+  if (frequency === "weekly") {
+    const date = new Date(Date.UTC(year, month - 1, day + 7));
+    return date.toISOString().slice(0, 10);
+  }
+  const targetYear = frequency === "yearly" ? year + 1 : year + Math.floor(month / 12);
+  const targetMonth = frequency === "yearly" ? month - 1 : month % 12;
+  const maxDay = new Date(Date.UTC(targetYear, targetMonth + 1, 0)).getUTCDate();
+  return `${targetYear}-${String(targetMonth + 1).padStart(2, "0")}-${String(Math.min(anchorDay, maxDay)).padStart(2, "0")}`;
+}
+
+function renderBills() {
+  const list = document.getElementById("bills-list");
+  if (!list) return;
+  const today = localDate();
+  const ordered = [...bills].sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+  list.replaceChildren(...ordered.map(bill => {
+    const card = document.createElement("article");
+    card.className = "bill-card";
+    const info = document.createElement("div");
+    info.className = "bill-info";
+    const name = document.createElement("strong");
+    const details = document.createElement("span");
+    name.textContent = bill.name;
+    details.textContent = `${bill.category} · ${bill.frequency[0].toUpperCase()}${bill.frequency.slice(1)}`;
+    info.append(name, details);
+    const amount = document.createElement("strong");
+    amount.className = "bill-amount";
+    amount.textContent = rupees(bill.amount);
+    const due = document.createElement("div");
+    due.className = "bill-due";
+    const dueDate = document.createElement("span");
+    dueDate.textContent = `Due ${displayDate(bill.dueDate)}`;
+    const days = Math.round((Date.parse(`${bill.dueDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86400000);
+    const status = document.createElement("span");
+    status.className = `bill-status${days < 0 ? " overdue" : days === 0 ? " today" : ""}`;
+    status.textContent = days < 0 ? `Overdue ${Math.abs(days)} day${Math.abs(days) === 1 ? "" : "s"}` : days === 0 ? "Due today" : `Due in ${days} day${days === 1 ? "" : "s"}`;
+    due.append(dueDate, status);
+    const actions = document.createElement("div");
+    actions.className = "bill-actions";
+    const paid = document.createElement("button");
+    paid.type = "button";
+    paid.className = "button primary bill-paid";
+    paid.textContent = "Mark paid";
+    paid.addEventListener("click", () => markBillPaid(bill.id));
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "ledger-action";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => beginBillEdit(bill));
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "ledger-action danger";
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => {
+      bills = bills.filter(item => item.id !== bill.id);
+      saveBills();
+      renderBills();
+    });
+    actions.append(paid, edit, remove);
+    card.append(info, amount, due, actions);
+    return card;
+  }));
+  document.getElementById("empty-bills").hidden = ordered.length > 0;
+  document.getElementById("bill-count").textContent = `${ordered.length} active`;
+}
+
+function resetBillForm() {
+  editingBillId = null;
+  document.getElementById("bill-form").reset();
+  document.getElementById("bill-due-date").value = localDate();
+  document.getElementById("save-bill").textContent = "Add bill";
+  document.getElementById("cancel-bill-edit").hidden = true;
+}
+
+function beginBillEdit(bill) {
+  editingBillId = bill.id;
+  document.getElementById("bill-name").value = bill.name;
+  document.getElementById("bill-category").value = bill.category;
+  document.getElementById("bill-amount").value = bill.amount;
+  document.getElementById("bill-due-date").value = bill.dueDate;
+  document.getElementById("bill-frequency").value = bill.frequency;
+  document.getElementById("save-bill").textContent = "Save changes";
+  document.getElementById("cancel-bill-edit").hidden = false;
+  document.getElementById("bill-name").focus();
+}
+
+function markBillPaid(id) {
+  const bill = bills.find(item => item.id === id);
+  if (!bill) return;
+  entries.push({
+    id: crypto.randomUUID(), date: localDate(), type: "expense", category: bill.category,
+    amount: bill.amount, note: `${bill.name} payment`, created: Date.now()
+  });
+  saveEntries();
+  let dueDate = shiftDueDate(bill.dueDate, bill.frequency, bill.anchorDay);
+  while (dueDate <= localDate()) dueDate = shiftDueDate(dueDate, bill.frequency, bill.anchorDay);
+  bills = bills.map(item => item.id === id ? { ...item, dueDate } : item);
+  saveBills();
+  renderBills();
+  renderLedger();
 }
 
 function monthKeys() {
@@ -256,6 +376,7 @@ function exportLedger() {
 
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("entry-date").value = localDate();
+  document.getElementById("bill-due-date").value = localDate();
   document.getElementById("period-filter").addEventListener("change", renderLedger);
   document.getElementById("summary-month").addEventListener("change", renderMonthlySummary);
   document.querySelectorAll("[data-chart-type]").forEach(button => {
@@ -272,6 +393,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
   document.getElementById("cancel-edit").addEventListener("click", resetForm);
+  document.getElementById("cancel-bill-edit").addEventListener("click", resetBillForm);
+  document.getElementById("bill-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const bill = {
+      id: editingBillId || crypto.randomUUID(),
+      name: document.getElementById("bill-name").value.trim(),
+      category: document.getElementById("bill-category").value,
+      amount: Number(document.getElementById("bill-amount").value),
+      dueDate: document.getElementById("bill-due-date").value,
+      frequency: document.getElementById("bill-frequency").value,
+      anchorDay: editingBillId && bills.find(item => item.id === editingBillId)?.dueDate === document.getElementById("bill-due-date").value
+        ? bills.find(item => item.id === editingBillId).anchorDay
+        : Number(document.getElementById("bill-due-date").value.slice(-2))
+    };
+    if (editingBillId) bills = bills.map(item => item.id === editingBillId ? bill : item);
+    else bills.push(bill);
+    saveBills();
+    resetBillForm();
+    renderBills();
+  });
   document.getElementById("entry-form").addEventListener("submit", event => {
     event.preventDefault();
     const item = {
@@ -290,6 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderLedger();
   });
   document.getElementById("export-ledger").addEventListener("click", exportLedger);
+  renderBills();
   renderLedger();
 
   let observedDate = localDate();
@@ -308,5 +450,8 @@ window.addEventListener("storage", event => {
   if (event.key === LEDGER_KEY) {
     entries = loadEntries();
     renderLedger();
+  } else if (event.key === BILLS_KEY) {
+    bills = loadBills();
+    renderBills();
   }
 });

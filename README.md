@@ -7,16 +7,17 @@ A high-school-level project built with plain HTML, CSS and JavaScript. It displa
 - Indian companies such as Reliance Industries, TCS, HDFC Bank, Infosys, ICICI Bank, SBI, ITC, Bharti Airtel, L&T and Tata Motors, alongside international examples.
 - A daily money journal for income and expenses with filters, totals, edit/delete, CSV export, and selectable pie/bar spending breakdown charts.
 - A monthly savings summary that totals journal income and expenses, and marks month end automatically.
+- A recurring bills and subscriptions tracker with weekly/monthly/yearly due dates and one-tap journal logging when paid.
 - An editable profile name and birthday, persistent night mode, and a share button that shares or copies the app link.
 - A financial planner, interactive financial literacy lessons.
 - A dedicated Scam & Safety Centre with interactive scam scenarios, safety checklist, and trusted learning resources.
 
 ## Run it
 
-Open `index.html` in a browser. No build step or package installation is needed. The practice account, profile and journal entries are saved in that browser's `localStorage` on that device. The journal can export a CSV backup and shows monthly income, expenses, net savings, and savings rate. Its month-end status updates while open or when reopened; it cannot run background tasks while the browser is closed. Use **Edit profile** in the header to set a name and birthday, the moon/sun button for night mode, and the share arrow to share or copy the app link. Use **Reset account** to reset practice trades.
+Open `index.html` in a browser. No build step or package installation is needed. The practice account, profile, bills and journal entries are saved in that browser's `localStorage` on that device. The journal can export a CSV backup and shows monthly income, expenses, net savings, and savings rate. Marking a bill paid adds an expense entry and advances its next due date. The bill list does not send background reminders. The monthly summary updates while open or when reopened; it cannot run background tasks while the browser is closed. Use **Edit profile** in the header to set a name and birthday, the moon/sun button for night mode, and the share arrow to share or copy the app link. Use **Reset account** to reset practice trades.
 
 ## SQL database
 
-`schema.sql` defines SQLite tables for users, stocks, holdings, trades and money journal entries, with CRUD examples. The front-end-only demo uses `localStorage`; browser JavaScript cannot safely connect directly to a SQL database. A backend API would be needed to run those SQL queries and synchronize data across devices.
+`schema.sql` defines SQLite tables for users, stocks, holdings, trades, money journal entries, and recurring bills, with CRUD examples. The front-end-only demo uses `localStorage`; browser JavaScript cannot safely connect directly to a SQL database. A backend API would be needed to run those SQL queries and synchronize data across devices.
 
 All market prices and candlesticks are simulated examples, not live exchange data. The simulator does not place real trades and is for learning only.
