@@ -7,13 +7,13 @@ A high-school-level project built with plain HTML, CSS and JavaScript. It displa
 - Indian companies such as Reliance Industries, TCS, HDFC Bank, Infosys, ICICI Bank, SBI, ITC, Bharti Airtel, L&T and Tata Motors, alongside international examples.
 - A daily money journal for income and expenses with filters, totals, edit/delete, CSV export, and selectable pie/bar spending breakdown charts.
 - A monthly savings summary that totals journal income and expenses, and marks month end automatically.
-- An editable profile name and birthday saved locally in the browser.
+- An editable profile name and birthday, persistent night mode, and a share button that shares or copies the app link.
 - A financial planner, interactive financial literacy lessons.
 - A dedicated Scam & Safety Centre with interactive scam scenarios, safety checklist, and trusted learning resources.
 
 ## Run it
 
-Open `index.html` in a browser. No build step or package installation is needed. The practice account, profile and journal entries are saved in that browser's `localStorage` on that device. The journal can export a CSV backup and shows monthly income, expenses, net savings, and savings rate. Its month-end status updates while open or when reopened; it cannot run background tasks while the browser is closed. Use **Edit profile** in the header to set a name and birthday; use **Reset account** to reset practice trades.
+Open `index.html` in a browser. No build step or package installation is needed. The practice account, profile and journal entries are saved in that browser's `localStorage` on that device. The journal can export a CSV backup and shows monthly income, expenses, net savings, and savings rate. Its month-end status updates while open or when reopened; it cannot run background tasks while the browser is closed. Use **Edit profile** in the header to set a name and birthday, the moon/sun button for night mode, and the share arrow to share or copy the app link. Use **Reset account** to reset practice trades.
 
 ## SQL database
 
