@@ -29,7 +29,7 @@
   shareButton.type = "button";
   shareButton.className = "site-action";
   shareButton.textContent = "↗";
-  shareButton.title = "Share MarketLab with friends";
+  shareButton.title = "Share Finova with friends";
   shareButton.setAttribute("aria-label", shareButton.title);
 
   const toast = document.createElement("div");
@@ -48,7 +48,7 @@
   shareButton.addEventListener("click", async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: "MarketLab", text: "Try this interactive money learning app", url: APP_URL });
+        await navigator.share({ title: "Finova", text: "Try this interactive money learning app", url: APP_URL });
         return;
       } catch (error) {
         if (error.name === "AbortError") return;
@@ -58,7 +58,7 @@
       await navigator.clipboard.writeText(APP_URL);
       announce("Website link copied. Share it with your friends!");
     } catch {
-      window.prompt("Copy and share the MarketLab link:", APP_URL);
+      window.prompt("Copy and share the Finova link:", APP_URL);
     }
   });
 

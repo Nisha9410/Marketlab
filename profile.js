@@ -30,7 +30,7 @@
   birthdayInput.max = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
   function renderProfile() {
-    const safeName = (profile.name || "").trim() || "MarketLab learner";
+    const safeName = (profile.name || "").trim() || "Finova learner";
     if (nameText) nameText.textContent = `${safeName} `;
     if (avatar) avatar.textContent = safeName.charAt(0).toUpperCase();
     details.querySelector("small").textContent = profile.birthday ? `Birthday · ${new Date(`${profile.birthday}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}` : "Practice account";

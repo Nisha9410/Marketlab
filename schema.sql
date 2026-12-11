@@ -1,4 +1,4 @@
--- MarketLab practice simulator
+-- Finova practice simulator
 -- SQLite schema for a simple SQL-backed version of the project.
 PRAGMA foreign_keys = ON;
 
